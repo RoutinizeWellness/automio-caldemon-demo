@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="demo-build" content="v5">
+<meta name="demo-build" content="v6">
 <title>Compras y expedición · Caldemon Heat Exchangers</title>
 <style>*{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f7f7f5;--panel:#fff;--ink:#16181d;--mut:#8a8f98;--line:#ebebe8;--acc:#e4572e;--accsoft:#fdf0eb;--ok:#1a9e6b;--oksoft:#e7f6f0;--warn:#c98a04;--warnsoft:#fdf6e3;--bad:#d6433b;--badsoft:#fdecea;--inf:#3b6fd4;--infsoft:#edf3fd;--rad:14px}
@@ -146,6 +146,17 @@ tbody tr:hover{background:#f7f8fa}
 .drawer{border-left:0}
 @media(min-width:721px){.drawer{border-radius:18px 0 0 18px}}
 @media(max-width:720px){.chips{margin:12px 14px 4px}}
+
+.stp{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.stp i{width:16px;height:5px;border-radius:3px;background:#e6e6e2;display:block}
+.stp i.d{background:var(--ok)}
+.stp i.c{background:var(--acc)}
+.stp i.b{background:var(--bad)}
+.eta s{color:var(--mut);text-decoration:line-through;margin-right:5px;font-size:12px}
+#v-importaciones td:first-child{white-space:nowrap}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.fl .chip{cursor:default}
+@media(max-width:820px){.stp i{width:11px}}
 </style>
 </head>
 <body>
@@ -157,6 +168,7 @@ tbody tr:hover{background:#f7f8fa}
     <button data-v="resumen" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Resumen</button>
     <button data-v="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Pedidos<span class="bdg">14</span></button>
     <button data-v="expedicion"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".4"/></svg>Expedición<span class="bdg">5</span></button>
+    <button data-v="importaciones"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13V7H3z"/><path d="M16 10h3.5l1.5 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>Importaciones<span class="bdg">2</span></button>
     <div class="lbl" style="margin-top:12px">Calidad y análisis</div>
     <button data-v="certs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Certificados 3.1<span class="bdg">4</span></button>
     <button data-v="proveedores"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.5-3.5"/></svg>Proveedores</button>
@@ -188,6 +200,7 @@ tbody tr:hover{background:#f7f8fa}
 </tbody></table></div>
 <div class="card"><h2>Actividad reciente <span class="hint">leída del correo</span></h2>
 <table><tbody id="actBody">
+<tr data-d="i3"><td><b>Marítima Norte</b> mueve la llegada de la chapa SA-516 al 20 dic (era 13 dic)</td><td class="muted">hoy 07:55</td></tr>
 <tr data-d="d4"><td><b>Ulma Forja</b> confirma bridas EN 1092-1 DN300 para el 8 dic</td><td class="muted">hoy 08:15</td></tr>
 <tr data-d="d1"><td><b>Tubacex</b> mueve entrega de tubos al 5 dic (era 26 nov)</td><td class="muted">ayer 17:02</td></tr>
 <tr data-d="d5"><td><b>Alleima</b> confirma tubo SAF 2205 para E-2106, 19 dic</td><td class="muted">ayer 12:40</td></tr>
@@ -235,6 +248,43 @@ tbody tr:hover{background:#f7f8fa}
 <tr data-d="d13"><td>OC-2433</td><td>Tubo TP316L · 208 uds</td><td>Tubos Reunidos</td><td><span class="pill mut">Hoy</span></td><td><button class="btn sm ghost" onclick="wait1(this)">Esperar</button></td></tr>
 </tbody></table></div></div>
 </section>
+<section id="v-importaciones" hidden>
+<div class="note">Solo el material que viene de fuera de la UE. El sistema sigue cada pedido de importación desde la salida de fábrica hasta el almacén, lee la documentación que llega al correo de compras y avisa cuando una fecha pone en riesgo una FAT. Nada se envía solo: cada reclamación la revisa y la envía la persona de compras.</div>
+<div class="kpis">
+  <div class="kpi"><div class="ic kc-acc"><svg viewBox="0 0 24 24"><path d="M3 17h13V7H3z"/><path d="M16 10h3.5l1.5 3v4h-5"/></svg></div><div class="bd"><div class="n">4</div><div class="l">Importaciones abiertas</div><div class="d flat">3 marítimas · 1 aérea</div></div></div>
+  <div class="kpi bad"><div class="ic kc-bad"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div class="bd"><div class="n">1</div><div class="l">ETA movida</div><div class="d bad">+7 días · chapa 516-70</div></div></div>
+  <div class="kpi warn"><div class="ic kc-warn"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4"/></svg></div><div class="bd"><div class="n">3</div><div class="l">Documentos por reclamar</div><div class="d flat">BL · packing · origen</div></div></div>
+  <div class="kpi ok"><div class="ic kc-ok"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="bd"><div class="n">4 dic</div><div class="l">Próxima llegada</div><div class="d good">Tornillería · aéreo</div></div></div>
+</div>
+<div class="card"><h2>Pedidos de importación <span class="hint">pedido · producción · salida · tránsito · aduana · almacén</span></h2>
+<div class="tblwrap"><table><thead><tr><th>Pedido</th><th>Material y origen</th><th>Forwarder</th><th>ETD</th><th>ETA</th><th>Fase</th><th>Necesario para</th><th>Estado</th></tr></thead><tbody>
+<tr data-d="i1"><td>OC-2428</td><td>Bridas ANSI 600# · 24 uds<br><span class="muted">Qingdao, China · FOB</span></td><td>Marítima Norte</td><td>2 dic</td><td class="eta">14 ene</td><td><span class="stp"><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></td><td>E-2106 · FAT 22 ene</td><td><span class="pill warn">Justo · 8 días de margen</span></td></tr>
+<tr data-d="i2"><td>OC-2420</td><td>Tubo TP316L soldado · 180 uds<br><span class="muted">Mumbai, India · CIF Santander</span></td><td>Cantábrico Cargo</td><td>18 nov</td><td class="eta">29 dic</td><td><span class="stp"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span></td><td>E-2106 · FAT 22 ene</td><td><span class="pill ok">En tiempo</span></td></tr>
+<tr data-d="i3"><td>OC-2415</td><td>Chapa SA-516 Gr.70 25 mm · 9 t<br><span class="muted">Busan, Corea · CFR Bilbao</span></td><td>Marítima Norte</td><td>10 nov</td><td class="eta"><s>13 dic</s>20 dic</td><td><span class="stp"><i class="d"></i><i class="d"></i><i class="d"></i><i class="b"></i><i class=""></i><i class=""></i></span></td><td>V-3012 · FAT 9 ene</td><td><span class="pill bad">ETA +7 días</span></td></tr>
+<tr data-d="i4"><td>OC-2424</td><td>Espárrago B7 M36 + tuercas 2H<br><span class="muted">Kaohsiung, Taiwán · aéreo</span></td><td>Aéreo Express</td><td>1 dic</td><td class="eta">4 dic</td><td><span class="stp"><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i></span></td><td>E-2104 · FAT 12 dic</td><td><span class="pill ok">En tiempo</span></td></tr>
+</tbody></table></div></div>
+<div class="g2">
+<div class="card"><h2>Documentación por reclamar <span class="hint">al proveedor o al forwarder</span></h2>
+<div class="tblwrap"><table><thead><tr><th>Pedido</th><th>Documento</th><th>A quién</th><th></th></tr></thead><tbody>
+<tr data-d="i3"><td>OC-2415</td><td>Bill of Lading original</td><td>Proveedor Busan</td><td><button class="btn sm" data-m="mi3">Reclamar BL</button></td></tr>
+<tr data-d="i2"><td>OC-2420</td><td>Certificado de origen y packing list</td><td>Proveedor Mumbai</td><td><button class="btn sm" data-m="mi2">Reclamar docs</button></td></tr>
+<tr data-d="i4"><td>OC-2424</td><td>Factura comercial y AWB</td><td>Proveedor Kaohsiung</td><td><button class="btn sm" data-m="mi4">Reclamar docs</button></td></tr>
+</tbody></table></div></div>
+<div class="card"><h2>Aduana y DUA <span class="hint">datos de ejemplo</span></h2>
+<div class="tblwrap"><table><tbody>
+<tr data-d="i4"><td>OC-2424</td><td>DUA a preparar antes del 4 dic</td><td><span class="pill warn">Faltan docs</span></td></tr>
+<tr data-d="i3"><td>OC-2415</td><td>Aranceles y IVA de importación estimados: 6.900 €</td><td><span class="pill mut">Estimado</span></td></tr>
+<tr data-d="i1"><td>OC-2428</td><td>Partida arancelaria 7307 revisada</td><td><span class="pill ok">Revisada</span></td></tr>
+</tbody></table></div></div>
+</div>
+<div class="card"><h2>Cotizaciones de forwarder para OC-2428 <span class="hint">LCL Qingdao a Bilbao · importes en USD con estimación en EUR</span></h2>
+<div class="tblwrap"><table><thead><tr><th>Forwarder</th><th>Flete</th><th>Estimado EUR</th><th>Tránsito</th><th>Salida</th><th></th></tr></thead><tbody>
+<tr><td><b>Marítima Norte</b></td><td>1.180 USD</td><td>≈ 1.080 €</td><td>38 días</td><td>2 dic</td><td><span class="pill ok">Mejor precio</span></td></tr>
+<tr><td><b>Cantábrico Cargo</b></td><td>1.390 USD</td><td>≈ 1.270 €</td><td>31 días</td><td>4 dic</td><td><span class="pill info">Más rápido</span></td></tr>
+<tr><td><b>Iberlog</b></td><td>1.260 USD</td><td>≈ 1.150 €</td><td>35 días</td><td>9 dic</td><td><span class="pill mut">Sin gastos de origen</span></td></tr>
+</tbody></table></div>
+<div style="padding:4px 18px 16px"><button class="btn sm" data-m="mi1">Pedir cotización a todos los forwarders</button></div></div>
+</section>
 <section id="v-certs" hidden>
 <div class="note">Sin el certificado de colada 3.1 (EN 10204) no se cierra el dossiér del equipo ni se cobra el hito de entrega. La idea: pedirlo cuando el material sale de fábrica, no al cerrar el dossiér.</div>
 <div class="card"><h2>Certificados 3.1 pendientes <span class="hint">datos de ejemplo</span></h2>
@@ -273,6 +323,7 @@ tbody tr:hover{background:#f7f8fa}
 <button data-v="resumen" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Resumen</span></button>
 <button data-v="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Pedidos</span><span class="bdg">14</span></button>
 <button data-v="expedicion"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9.5v4.5"/></svg><span>Expedir</span><span class="bdg">5</span></button>
+<button data-v="importaciones"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13V7H3z"/><path d="M16 10h3.5l1.5 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span>Import.</span><span class="bdg">2</span></button>
 <button data-v="certs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Certif.</span><span class="bdg">4</span></button>
 <button data-v="proveedores"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.5-3.5"/></svg><span>Prov.</span></button>
 <button data-v="proyectos"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Equipos</span></button>
@@ -282,7 +333,7 @@ tbody tr:hover{background:#f7f8fa}
 <div class="toast" id="toast"></div>
 </div>
 <script>
-const T={resumen:['Resumen','Compras por material y expedición de proveedores'],pedidos:['Pedidos','Desglose por material, cruzado con confirmaciones del correo'],expedicion:['Expedición','Solo lo que necesita una acción humana'],certs:['Certificados 3.1','Dossiér de calidad por equipo (EN 10204)'],proveedores:['Proveedores','Puntualidad calculada de las confirmaciones'],proyectos:['Equipos','Estado de compra por equipo y FAT']};
+const T={resumen:['Resumen','Compras por material y expedición de proveedores'],pedidos:['Pedidos','Desglose por material, cruzado con confirmaciones del correo'],expedicion:['Expedición','Solo lo que necesita una acción humana'],importaciones:['Importaciones','Material de fuera de la UE: fechas, documentos y aduana'],certs:['Certificados 3.1','Dossiér de calidad por equipo (EN 10204)'],proveedores:['Proveedores','Puntualidad calculada de las confirmaciones'],proyectos:['Equipos','Estado de compra por equipo y FAT']};
 function go(v){document.querySelectorAll('main.wrap>section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));vt.textContent=T[v][0];vs.textContent=T[v][1];scrollTo(0,0)}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 const D={
@@ -299,6 +350,10 @@ d10:{t:'OC-2422 · Chapa 16Mo3',s:'Aceros y Planos → V-3012',m:'m10',k:[['Desc
 d11:{t:'OC-2426 · Tubesheet forjado',s:'Ulma Forja → E-2106',m:'m11',k:[['Descripción','Tubesheet Ø840 mm · 1 ud'],['Enviado','27 nov'],['Respuesta','Sin respuesta en 2 días']]},
 d12:{t:'OC-2431 · Juntas DN150',s:'Flexitallic → E-2106',k:[['Confirmado','16 dic, en fecha']]},
 d13:{t:'OC-2433 · Tubo TP316L',s:'Tubos Reunidos → E-2106',k:[['Enviado','Hoy 08:40'],['Respuesta','Pendiente']]},
+i1:{t:'OC-2428 · Bridas ANSI 600#',s:'Qingdao, China → E-2106 · FAT 22 ene',m:'mi1',k:[['Descripción','Bridas forjadas ANSI 600# · 24 uds'],['Origen','Qingdao, China · FOB'],['Forwarder','Marítima Norte'],['ETD','2 dic'],['ETA Bilbao','14 ene'],['Margen','8 días hasta la FAT'],['Origen del dato','Confirmación del proveedor, 26 nov']]},
+i2:{t:'OC-2420 · Tubo TP316L',s:'Mumbai, India → E-2106',m:'mi2',k:[['Descripción','Tubo TP316L soldado · 180 uds'],['Origen','Mumbai, India · CIF Santander'],['Buque','Salió el 18 nov'],['ETA Santander','29 dic'],['Documentos','Falta certificado de origen y packing list'],['Origen del dato','Aviso del forwarder, 25 nov']]},
+i3:{t:'OC-2415 · Chapa SA-516 Gr.70',s:'Busan, Corea → V-3012 · FAT 9 ene',m:'mi3',k:[['Descripción','Chapa SA-516 Gr.70 25 mm · 9 t'],['Origen','Busan, Corea · CFR Bilbao'],['ETA anterior','13 dic'],['ETA nueva','20 dic (+7 días)'],['Motivo','Cambio de buque por congestión en transbordo'],['BL','Original pendiente'],['Impacto','V-3012 mantiene 20 días de margen']]},
+i4:{t:'OC-2424 · Espárrago B7 M36',s:'Kaohsiung, Taiwán → E-2104 · FAT 12 dic',m:'mi4',k:[['Descripción','Espárrago A193 B7 M36 + tuercas A194 2H'],['Transporte','Aéreo · salida 1 dic'],['ETA','4 dic'],['Documentos','Faltan factura comercial y AWB'],['Aduana','DUA a preparar antes del 4 dic']]},
 d14:{t:'Tubacex',s:'11 pedidos en 12 meses',k:[['A tiempo','64%'],['Retraso medio','6,2 días'],['Última incidencia','OC-2411 (+9 días)'],['Nota','Negociar margen de entrega o penalización']]},
 d15:{t:'Acerinox',s:'14 pedidos en 12 meses',k:[['A tiempo','86%'],['Retraso medio','1,4 días'],['Incidencia','3.1 no adjuntado en OC-2407']]},
 d16:{t:'Ulma Forja',s:'9 pedidos en 12 meses',k:[['A tiempo','78%'],['Retraso medio','2,8 días']]},
@@ -313,6 +368,10 @@ m3:{to:'sales@flexitallic.example',s:'OC-2416 · Recordatorio de confirmación',
 m4:{to:'forja@ulma.example',s:'OC-2414 · Confirmación +3 días sobre FAT',b:'Buenas,\n\nvuestra confirmación de las bridas DN300 (OC-2414) llega al 8 de diciembre, 3 días sobre lo pedido, muy justo para la FAT del E-2104 el día 12.\n\n¿Es posible adelantar al 5? Si no, confirmadnos hora de entrega para reorganizar soldadura.\n\nGracias,\nÁngel Agüero · Compras · Caldemon Heat Exchangers'},
 m6:{to:'pedidos@boltun.example',s:'OC-2418 · Certificado 3.1 lote B7-2210',b:'Buenas,\n\ncon el envío del 3 de diciembre del OC-2418 necesitamos el certificado 3.1 del lote B7-2210 adjunto al albarán.\n\nGracias,\nÁngel Agüero · Compras'},
 m10:{to:'comercial@acerosyplanos.example',s:'OC-2422 · Certificado 3.1 colada 91055',b:'Buenas,\n\npara el envío del 12 de diciembre (OC-2422, chapa 16Mo3, colada 91055) necesitamos el certificado 3.1 adjunto.\n\nGracias,\nÁngel Agüero · Compras'},
+mi1:{to:'comercial@maritimanorte.example; ventas@cantabricocargo.example; ops@iberlog.example',s:'Cotización LCL Qingdao a Bilbao · 24 bridas ANSI 600# (OC-2428)',b:'Buenas,\n\nnecesitamos cotización para una carga LCL desde Qingdao (FOB) hasta Bilbao:\n\n- 24 bridas forjadas ANSI 600#, 2 palés, aprox. 1,8 t y 3,2 m³\n- Salida prevista: primera semana de diciembre\n- Llegada necesaria antes del 14 de enero\n\nIndicad flete, gastos de origen y destino, tiempo de tránsito y próxima salida.\n\nGracias,\nÁngel Agüero · Compras · Caldemon Heat Exchangers'},
+mi2:{to:'export@mumbaitubes.example',s:'OC-2420 · Certificado de origen y packing list pendientes',b:'Buenas,\n\nel pedido OC-2420 (tubo TP316L, 180 uds) salió el 18 de noviembre y aún no hemos recibido el certificado de origen ni el packing list.\n\nLos necesitamos antes de la llegada a Santander, prevista el 29 de diciembre, para preparar el DUA. ¿Podéis enviarlos esta semana?\n\nGracias,\nÁngel Agüero · Compras · Caldemon Heat Exchangers'},
+mi3:{to:'sales@busansteel.example',s:'OC-2415 · BL original y confirmación de la nueva fecha',b:'Buenas,\n\nsegún el aviso del forwarder, el pedido OC-2415 (chapa SA-516 Gr.70) llegará el 20 de diciembre en lugar del 13.\n\nNecesitamos:\n1. Confirmación por escrito de la nueva ETA y del nombre del buque.\n2. El Bill of Lading original, para no retener la mercancía en puerto.\n\nGracias,\nÁngel Agüero · Compras · Caldemon Heat Exchangers'},
+mi4:{to:'export@kaohsiungfasteners.example',s:'OC-2424 · Factura comercial y AWB para el DUA',b:'Buenas,\n\npara despachar en aduana el envío aéreo OC-2424 (espárrago B7 M36, salida 1 dic) necesitamos hoy la factura comercial y el AWB.\n\nEl material es para el equipo E-2104, con FAT el 12 de diciembre.\n\nGracias,\nÁngel Agüero · Compras · Caldemon Heat Exchangers'},
 m11:{to:'forja@ulma.example',s:'OC-2426 · Recordatorio de confirmación',b:'Buenas,\n\nel pedido OC-2426 (tubesheet forjado Ø840) sigue sin confirmar desde el 27 de noviembre. Necesitamos fecha para planificar el E-2106.\n\nGracias,\nÁngel Agüero · Compras'}
 };
 const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),toast=document.getElementById('toast');
